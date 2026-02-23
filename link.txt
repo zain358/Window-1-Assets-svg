@@ -1,0 +1,113 @@
+<svg class="boot-logo" viewBox="0 0 100 100" fill="none">
+            <path d="M10 20h35v35H10V20zm45 0h35v35H55V20zM10 60h35v30H10V60zm45 0h35v30H55V60z" fill="white"/>
+        </svg>
+
+ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                </svg>
+
+<svg width="24" height="24" viewBox="0 0 100 100" fill="none">
+                    <path d="M10 20h35v35H10V20zm45 0h35v35H55V20zM10 60h35v30H10V60zm45 0h35v30H55V60z" fill="#0078d4"/>
+                </svg>
+
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.35-4.35"/>
+                </svg>
+
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="4" width="20" height="6" rx="1"/>
+                    <rect x="2" y="14" width="20" height="6" rx="1"/>
+                </svg>
+
+ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                </svg>
+
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z" fill="#0078d4"/>
+                </svg>
+
+
+
+const apps = [
+    { name: 'Edge', icon: '𝕖', color: 'from-blue-500 to-cyan-400' },
+    { name: 'Word', icon: 'W', color: 'from-blue-600 to-blue-800' },
+    { name: 'Excel', icon: 'X', color: 'from-green-600 to-green-800' },
+    { name: 'PowerPoint', icon: 'P', color: 'from-orange-500 to-red-600' },
+    { name: 'Mail', icon: '✉️', color: 'from-blue-400 to-blue-600' },
+    { name: 'Calendar', icon: '📅', color: 'from-blue-500 to-indigo-600' },
+    { name: 'Photos', icon: '🖼️', color: 'from-purple-400 to-pink-500' },
+    { name: 'Settings', icon: '⚙️', color: 'from-gray-400 to-gray-600' },
+    { name: 'Store', icon: '🛍️', color: 'from-blue-500 to-purple-600' },
+    { name: 'Spotify', icon: '🎵', color: 'from-green-400 to-green-600' },
+    { name: 'VS Code', icon: '</>', color: 'from-blue-500 to-blue-700' },
+    { name: 'Terminal', icon: '>', color: 'from-black to-gray-800' }
+];
+
+
+let content = '';
+    if (url) {
+        content = `<iframe src="${url}" class="w-full h-full border-0"></iframe>`;
+    } else if (id === 'notepad') {
+        content = `<textarea class="w-full h-full p-4 resize-none focus:outline-none font-mono text-sm" placeholder="Type here..."></textarea>`;
+    } else if (id === 'calculator') {
+        content = `
+                    <div class="p-4 h-full flex flex-col">
+                        <div class="text-right text-3xl mb-4 p-2 bg-gray-100 rounded">0</div>
+                        <div class="grid grid-cols-4 gap-2 flex-1">
+                            ${['C', '±', '%', '÷', '7', '8', '9', '×', '4', '5', '6', '-', '1', '2', '3', '+', '0', '.', '='].map(k =>
+            `<button class="bg-gray-100 hover:bg-gray-200 rounded text-lg font-medium">${k}</button>`
+        ).join('')}
+                        </div>
+                    </div>`;
+    } else if (id === 'terminal') {
+        content = `<div class="w-full h-full bg-black text-green-400 p-4 font-mono text-sm overflow-auto">Microsoft Windows [Version 11.0.22000.0]<br>(c) Microsoft Corporation. All rights reserved.<br><br>C:\\Users\\User> _</div>`;
+    } else if (id === 'settings') {
+        content = `
+                    <div class="flex h-full">
+                        <div class="w-48 bg-gray-50 p-4 border-r">
+                            <div class="font-semibold mb-4">Settings</div>
+                            <div class="space-y-2 text-sm">
+                                <div class="p-2 bg-blue-50 text-blue-600 rounded">System</div>
+                                <div class="p-2 hover:bg-gray-100 rounded">Bluetooth</div>
+                                <div class="p-2 hover:bg-gray-100 rounded">Network</div>
+                                <div class="p-2 hover:bg-gray-100 rounded">Personalization</div>
+                            </div>
+                        </div>
+                        <div class="flex-1 p-6">
+                            <h1 class="text-2xl font-light mb-6">Display</h1>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                                    <span>Night light</span>
+                                    <div class="toggle-switch" onclick="this.classList.toggle('active')"></div>
+                                </div>
+                                <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                                    <span>HDR</span>
+                                    <div class="toggle-switch active"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+    } else {
+        content = `<div class="flex items-center justify-center h-full text-gray-400">Welcome to ${title}</div>`;
+    }
+
+    windowE1.innerHTML = `
+                <div class="window-header h-10 flex items-center justify-between px-3 cursor-move" onmousedown="startDrag(event, '${winId}')">
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium">${title}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="minimizeWindow('${winId}')" class="w-8 h-8 hover:bg-black/5 rounded flex items-center justify-center text-sm">🗕</button>
+                        <button onclick="maximizeWindow('${winId}')" class="w-8 h-8 hover:bg-black/5 rounded flex items-center justify-center text-sm">🗖</button>
+                        <button onclick="closeWindow('${winId}')" class="w-8 h-8 hover:bg-red-500 hover:text-white rounded flex items-center justify-center text-sm">✕</button>
+                    </div>
+                </div>
+                <div class="h-[calc(100%-40px)] overflow-auto bg-white dark:bg-gray-900">
+                    ${content}
+                </div>
+            `;
